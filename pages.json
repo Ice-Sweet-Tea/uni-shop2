@@ -1,6 +1,5 @@
 {
-  "pages": [
-    {
+  "pages": [{
       "path": "pages/home/home",
       "style": {}
     },
@@ -17,6 +16,20 @@
       "style": {}
     }
   ],
+  "subPackages": [{
+    "root": "subpkg",
+    "pages": [{
+      "path": "goods_detail/goods_detail",
+      "style": {}
+    },
+    {
+      "path": "goods_list/goods_list",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    }
+  ]
+  }],
   "globalStyle": {
     "navigationBarTextStyle": "white",
     "navigationBarTitleText": "黑马优购",
@@ -28,8 +41,7 @@
   },
   "tabBar": {
     "selectedColor": "C00000",
-    "list":[
-      {
+    "list": [{
         "pagePath": "pages/home/home",
         "text": "首页",
         "iconPath": "/static/tab_icons/home.png",
