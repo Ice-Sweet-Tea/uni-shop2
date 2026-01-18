@@ -123,12 +123,12 @@
 		font-size: 12px;
 		font-weight: 200;
 		padding: $tag-default-pd;
-		color: #fff;
+		color: #000000;
 		border-radius: 3px;
-		background-color: $uni-info;
-		border-width: 1px;
-		border-style: solid;
-		border-color: $uni-info;
+		background-color: #efefef;
+		// border-width: 1px;
+		// border-style: solid;
+		// border-color: $uni-info;
 		/* #ifdef H5 */
 		cursor: pointer;
 		/* #endif */
