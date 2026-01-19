@@ -19,22 +19,24 @@
   "subPackages": [{
     "root": "subpkg",
     "pages": [{
-      "path": "goods_detail/goods_detail",
-      "style": {}
-    },
-    {
-      "path": "goods_list/goods_list",
-      "style": {
-        "navigationBarTitleText": ""
+        "path": "goods_detail/goods_detail",
+        "style": {}
+      },
+      {
+        "path": "goods_list/goods_list",
+        "style": {
+          "onReachBottomDistance": 150,
+          "enablePullDownRefresh": true,
+          "backgroundColor": "#F8F8F8"
+        }
+      },
+      {
+        "path": "search/search",
+        "style": {
+          "navigationBarTitleText": ""
+        }
       }
-    },
-    {
-      "path": "search/search",
-      "style": {
-        "navigationBarTitleText": ""
-      }
-    }
-  ]
+    ]
   }],
   "globalStyle": {
     "navigationBarTextStyle": "white",
