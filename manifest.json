@@ -55,6 +55,9 @@
             "urlCheck" : false,
             "checkSiteMap":false
         },
+        "requiredPrivateInfos": [
+              "chooseAddress"
+            ],
         "usingComponents" : true
     },
     "vueVersion" : "2"

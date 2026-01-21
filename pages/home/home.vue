@@ -51,7 +51,9 @@
 </template>
 
 <script>
+  import badgeMix from '@/mixins/tabbar-badge.js'
   export default {
+    mixins: [badgeMix],
     data() {
       return {
         // 这是轮播图的数据列表
@@ -167,8 +169,8 @@
     display: flex;
     padding-left: 10rpx;
   }
-  
-  .search-box{
+
+  .search-box {
     position: sticky;
     top: 0;
     z-index: 999;

@@ -34,7 +34,29 @@
 </template>
 
 <script>
+  import {
+    mapState,
+    mapMutations,
+    mapGetters
+  } from 'vuex'
+  import cart from '../../store/cart';
   export default {
+    computed: {
+      ...mapState('m_cart', []),
+      ...mapGetters('m_cart', ['total'])
+    },
+    watch: {
+      total:{
+        handler(newVal) {
+          const findResult = this.options.find(x => x.text === '购物车')
+          if (findResult) {
+            findResult.info = newVal
+          }
+        },
+        // immediate 属性用来声明此监听器，是否在页面初次加载完毕后立即调用
+        immediate:true
+      }
+    },
     data() {
       return {
         goods_info: {},
@@ -44,7 +66,7 @@
         }, {
           icon: 'cart',
           text: '购物车',
-          info: 2
+          info: 0
         }],
         buttonGroup: [{
             text: '加入购物车',
@@ -65,6 +87,7 @@
       this.getGoodsDetail(goods_id)
     },
     methods: {
+      ...mapMutations('m_cart', ['addToCart']),
       async getGoodsDetail(goods_id) {
         const {
           data: res
@@ -87,11 +110,28 @@
           urls: this.goods_info.pics.map(x => x.pics_big)
         })
       },
-      onClick(e){
-        if(e.content.text === '购物车'){
+      onClick(e) {
+        if (e.content.text === '购物车') {
           uni.switchTab({
-            url:'/pages/cart/cart'
+            url: '/pages/cart/cart'
           })
+        }
+      },
+      buttonClick(e) {
+        if (e.content.text === '加入购物车') {
+          // 组织商品的信息对象
+          // {goods_id,goods_name,goods_price,goods_count,goods_small_logo,goods_state}
+          const goods = {
+            goods_id: this.goods_info.goods_id,
+            goods_name: this.goods_info.goods_name,
+            goods_price: this.goods_info.goods_price,
+            goods_count: 1,
+            goods_small_logo: this.goods_info.goods__small_logo,
+            goods_state: true,
+
+          }
+          // 调用 addToCart 方法
+          this.addToCart(goods)
         }
       },
     }

@@ -33,7 +33,9 @@
 </template>
 
 <script>
+  import badgeMix from '@/mixins/tabbar-badge.js'
   export default {
+    mixins: [badgeMix],
     data() {
       return {
         // 当前设备可用的高度
@@ -71,14 +73,14 @@
         this.scrollTop = this.scrollTop === 0 ? 1 : 0
       },
       // 跳转到商品列表页面
-      gotoGoodsList(item){
+      gotoGoodsList(item) {
         uni.navigateTo({
-          url:'/subpkg/goods_list/goods_list?cid=' + item.cat_id
+          url: '/subpkg/goods_list/goods_list?cid=' + item.cat_id
         })
       },
-      gotoSearch(){
+      gotoSearch() {
         uni.navigateTo({
-          url:'/subpkg/search/search'
+          url: '/subpkg/search/search'
         })
       }
     }
