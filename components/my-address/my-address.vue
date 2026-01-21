@@ -10,7 +10,7 @@
         <view class="row1-left">
           <view class="username">收货人：{{address.userName}}</view>
         </view>
-        <view class="row1-righy">
+        <view class="row1-right">
           <view class="phone">电话：{{address.telNumber}}</view>
           <uni-icons type="arrowright" size="16"></uni-icons>
         </view>
@@ -44,15 +44,25 @@
         const [err, succ] = await uni.chooseAddress().catch(err => err)
 
         // 2.用户成功的选择了收货地址
-        if (err === null && succ.errMsg === 'chooseAddress:ok') {
+        if (err === null && succ && succ.errMsg === 'chooseAddress:ok') {
           // 为 data 里面的收货地址对象赋值
           // this.address = succ
           // console.log(succ);
           this.updateAddress(succ)
+          return
         }
-        // 3.用户没授权
-        if(err && err.errMsg === 'chooseAddress:fail auth deny' || err.errMsg === 'chooseAddress:fail authorize no response'){
+        
+        // 3.用户没授权 - 修复：先检查 err 是否存在
+        if (err && (err.errMsg === 'chooseAddress:fail auth deny' || err.errMsg === 'chooseAddress:fail authorize no response')) {
           this.reAuth() // 调用 this.reAuth()方法，向用户重新发起授权申请
+          return
+        }
+        
+        // 4.其他情况（用户取消等）
+        if (err) {
+          console.log('选择地址失败:', err.errMsg || '未知错误')
+        } else {
+          console.log('用户取消了地址选择')
         }
       },
       // 让用户重新授权
@@ -65,9 +75,9 @@
         })
         // 3.2 如果弹框异常，则直接退出
         if(err2) return
-        // 3.3 如果用户点击了 “取消”按钮，则提示用户“您取消了地址授权！”
+        // 3.3 如果用户点击了 "取消"按钮，则提示用户"您取消了地址授权！"
         if(confirmResult.cancel) return uni.$showMsg('您取消了地址授权！')
-        // 3.4 如果用户点击了“确认” 按钮，则调用uni.openSetting()方法进入授权页面，让用户重新进行授权
+        // 3.4 如果用户点击了"确认" 按钮，则调用uni.openSetting()方法进入授权页面，让用户重新进行授权
         if(confirmResult.confirm) return uni.openSetting({
           // 3.4.1 授权结束，需要对授权的结果做进一步判断
           success:(settingResult) => {
@@ -112,9 +122,10 @@
       display: flex;
       justify-content: space-between;
 
-      .row1-righy {
+      .row1-right {
         display: flex;
         justify-content: space-between;
+        align-items: center;
       }
     }
 
@@ -124,6 +135,14 @@
       margin-top: 10px;
 
       .row2-left {
+        white-space: nowrap;
+      }
+      
+      .row2-right {
+        flex: 1;
+        margin-left: 5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
       }
     }
