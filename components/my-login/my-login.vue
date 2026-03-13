@@ -1,11 +1,29 @@
 <template>
   <view class="login-container">
-    <!-- 提示登录的图标 -->
-    <uni-icons type="contact-filled" size="100" color="#AFAFAF"></uni-icons>
-    <!-- 登录按钮 -->
-    <button type="primary" class="btn-login" open-type="getUserInfo" @getuserinfo="getUserInfo">一键登录</button>
-    <!-- 登录提示 -->
-    <view class="tips-text">登录后尽享更多权益</view>
+    <!-- 中间悬浮登录卡片 -->
+    <view class="login-card">
+      <!-- 头像 -->
+      <view class="avatar-section">
+        <image :src="avatarUrl || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'" class="avatar-preview"></image>
+        <button type="default" class="btn-avatar" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">选择头像</button>
+      </view>
+      
+      <!-- 昵称输入框 -->
+      <view class="nickname-section">
+        <input type="nickname" class="input-nickname" placeholder="请输入昵称" v-model="nickname" />
+      </view>
+      
+      <!-- 微信登录按钮 -->
+      <button type="default" class="btn-wechat-login" @click="login">微信登录</button>
+    </view>
+    
+    <!-- 底部协议 -->
+    <view class="agreement-section">
+      <text class="agreement-text">登录即表示同意</text>
+      <text class="agreement-link">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link">《隐私政策》</text>
+    </view>
   </view>
 </template>
 
@@ -18,7 +36,8 @@
     name: "my-login",
     data() {
       return {
-
+        avatarUrl: '',
+        nickname: ''
       };
     },
     computed: {
@@ -27,19 +46,35 @@
     methods: {
       ...mapMutations('m_user', ['updateUserInfo', 'updateToken', 'updateRedirectInfo']),
 
-      // 用户授权之后，获取用户的基本信息
-      async getUserInfo(e) {
-        console.log('授权结果:', e);
-
-        // 判断是否授权成功
-        if (e.detail.errMsg === 'getUserInfo:fail auth deny') {
-          return uni.$showMsg('您取消了授权！')
+      // 选择头像
+      onChooseAvatar(e) {
+        console.log('选择头像结果:', e);
+        this.avatarUrl = e.detail.avatarUrl;
+      },
+      
+      // 昵称输入完成
+      onNicknameBlur(e) {
+        console.log('昵称输入结果:', e);
+        this.nickname = e.detail.value;
+      },
+      
+      // 登录
+      async login() {
+        // 检查是否选择了头像和填写了昵称
+        if (!this.avatarUrl || !this.nickname) {
+          return uni.$showMsg('请选择头像并填写昵称！')
         }
-
-        console.log('用户信息:', e.detail.userInfo);
+        
+        // 构建用户信息对象
+        const userInfo = {
+          avatarUrl: this.avatarUrl,
+          nickName: this.nickname
+        };
+        
+        console.log('用户信息:', userInfo);
 
         // 保存用户信息到vuex
-        this.updateUserInfo(e.detail.userInfo)
+        this.updateUserInfo(userInfo)
 
         // 使用模拟token
         await this.getMockToken()
@@ -134,39 +169,99 @@
 
 <style lang="scss">
   .login-container {
-    // 登录盒子的样式
-    height: 750rpx;
-    background-color: #F8F8F8;
+    // 登录页面的样式
+    min-height: 100vh;
+    background-color: #F5F5F5;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  // 中间悬浮登录卡片
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+  
+  // 头像部分
+  .avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    
+    .avatar-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid #E0E0E0;
+      margin-bottom: 15px;
+    }
+    
+    .btn-avatar {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 25px;
+      padding: 10px 20px;
+      background-color: #F0F0F0;
+      color: #333;
+      font-size: 14px;
+      border: none;
+      margin-bottom: 10px;
+    }
+  }
+  
+  // 昵称输入框部分
+  .nickname-section {
+    width: 100%;
+    margin-bottom: 30px;
+    
+    .input-nickname {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #E0E0E0;
+      border-radius: 25px;
+      padding: 0 20px;
+      font-size: 14px;
+      background-color: #F9F9F9;
+    }
+  }
+  
+  // 微信登录按钮
+  .btn-wechat-login {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #07C160, #00B46E);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    margin-bottom: 20px;
+  }
+  
+  // 底部协议
+  .agreement-section {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    position: relative;
-    overflow: hidden;
-
-    &::after {
-      content: ' ';
-      display: block;
-      width: 100%;
-      height: 40px;
-      background-color: white;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      border-radius: 100%;
-      transform: translateY(50%);
-    }
-
-    .btn-login {
-      width: 90%;
-      border-radius: 100px;
-      margin: 15px 0;
-      background-color: #C00000;
-    }
-
-    .tips-text {
-      font-size: 12px;
-      color: gray;
+    font-size: 12px;
+    color: #999;
+    
+    .agreement-link {
+      color: #07C160;
+      margin: 0 5px;
     }
   }
 </style>

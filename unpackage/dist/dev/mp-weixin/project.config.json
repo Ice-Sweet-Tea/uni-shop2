@@ -10,7 +10,8 @@
     "minified": false,
     "newFeature": true,
     "bigPackageSizeSupport": true,
-    "checkSiteMap": false
+    "checkSiteMap": false,
+    "minifyWXML": true
   },
   "compileType": "miniprogram",
   "libVersion": "",

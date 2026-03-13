@@ -52,12 +52,17 @@
         // 2.在判断用户是否选择了收货地址
         if (!this.addstr) return uni.$showMsg('请选择收货地址！')
         // 3.最后判断用户是否登录了
-        // if (!this.token) return uni.$showMsg('请先登录！')
         if (!this.token) return this.delayNavigate()
 
         this.payOrder()
       },
       async payOrder() {
+        // 显示加载提示
+        uni.showLoading({
+          title: '正在创建订单...',
+          mask: true
+        })
+        
         // 调试信息：检查当前状态
         console.log('🔧 === 订单创建调试信息 ===')
         console.log('当前token:', this.token)
@@ -94,7 +99,8 @@
           if (res.meta.status !== 200) {
             console.error('创建订单失败，状态码:', res.meta.status)
             console.error('错误信息:', res.meta.msg)
-            return uni.$showMsg('创建订单失败！')
+            uni.hideLoading()
+            return uni.$showMsg('创建订单失败：' + (res.meta.msg || '未知错误'))
           }
           // 1.3 得到服务器响应的"订单编号"
           const orderNumber = res.message.order_number
@@ -102,6 +108,11 @@
           
           // 2. 订单预支付
           // 2.1 发起请求获取订单的支付信息
+          uni.showLoading({
+            title: '正在准备支付...',
+            mask: true
+          })
+          
           const { data: res2 } = await uni.$http.post('api/public/v1/my/orders/req_unifiedorder', { order_number: orderNumber })
           
           console.log('预支付响应:', res2)
@@ -109,6 +120,7 @@
           // 2.2 预付订单生成失败
           if (res2.meta.status !== 200) {
             console.error('预付订单生成失败，状态码:', res2.meta.status)
+            uni.hideLoading()
             return uni.$showMsg('预付订单生成失败！')
           }
           
@@ -118,6 +130,7 @@
           
           // 3. 发起微信支付
           // 3.1 调用 uni.requestPayment() 发起微信支付
+          uni.hideLoading()
           const [err, succ] = await uni.requestPayment(payInfo)
           
           // 3.2 未完成支付
@@ -127,6 +140,11 @@
           }
           
           // 3.3 完成了支付，进一步查询支付的结果
+          uni.showLoading({
+            title: '正在查询支付结果...',
+            mask: true
+          })
+          
           const { data: res3 } = await uni.$http.post('api/public/v1/my/orders/chkOrder', { order_number: orderNumber })
           
           console.log('支付结果查询:', res3)
@@ -134,10 +152,12 @@
           // 3.4 检测到订单未支付
           if (res3.meta.status !== 200) {
             console.error('订单未支付，状态码:', res3.meta.status)
+            uni.hideLoading()
             return uni.$showMsg('订单未支付！')
           }
           
           // 3.5 检测到订单支付完成
+          uni.hideLoading()
           uni.showToast({
             title: '支付完成！',
             icon: 'success'
@@ -147,6 +167,7 @@
           
         } catch (error) {
           console.error('请求异常:', error)
+          uni.hideLoading()
           uni.$showMsg('网络请求异常，请重试！')
         }
       },

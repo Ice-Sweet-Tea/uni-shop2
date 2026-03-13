@@ -836,7 +836,7 @@ function populateParameters(result) {
 
   var parameters = {
     appId: "__UNI__90F20D1",
-    appName: "uni-shop-2",
+    appName: "DarkHorse优购",
     appVersion: "1.0.0",
     appVersionCode: "100",
     appLanguage: getAppLanguage(hostLanguage),
@@ -937,7 +937,7 @@ var getAppBaseInfo = {
     var hostLanguage = (language || '').replace('_', '-');
     result = sortObject(Object.assign(result, {
       appId: "__UNI__90F20D1",
-      appName: "uni-shop-2",
+      appName: "DarkHorse优购",
       appVersion: "1.0.0",
       appVersionCode: "100",
       appLanguage: getAppLanguage(hostLanguage),
@@ -1640,7 +1640,7 @@ function initData(vueOptions, context) {
     try {
       data = data.call(context); // 支持 Vue.prototype 上挂的数据
     } catch (e) {
-      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"uni-shop-2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
+      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"DarkHorse优购","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
         console.warn('根据 Vue 的 data 函数初始化小程序 data 失败，请尽量确保 data 函数中不访问 vm 对象，否则可能影响首次数据渲染速度。', data);
       }
     }
@@ -9015,7 +9015,7 @@ function type(obj) {
 
 function flushCallbacks$1(vm) {
     if (vm.__next_tick_callbacks && vm.__next_tick_callbacks.length) {
-        if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"uni-shop-2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
+        if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"DarkHorse优购","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
             var mpInstance = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + vm._uid +
                 ']:flushCallbacks[' + vm.__next_tick_callbacks.length + ']');
@@ -9036,14 +9036,14 @@ function nextTick$1(vm, cb) {
     //1.nextTick 之前 已 setData 且 setData 还未回调完成
     //2.nextTick 之前存在 render watcher
     if (!vm.__next_tick_pending && !hasRenderWatcher(vm)) {
-        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"uni-shop-2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
+        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"DarkHorse优购","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
             var mpInstance = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + vm._uid +
                 ']:nextVueTick');
         }
         return nextTick(cb, vm)
     }else{
-        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"uni-shop-2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
+        if(Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"DarkHorse优购","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG){
             var mpInstance$1 = vm.$scope;
             console.log('[' + (+new Date) + '][' + (mpInstance$1.is || mpInstance$1.route) + '][' + vm._uid +
                 ']:nextMPTick');
@@ -9139,7 +9139,7 @@ var patch = function(oldVnode, vnode) {
     });
     var diffData = this.$shouldDiffData === false ? data : diff(data, mpData);
     if (Object.keys(diffData).length) {
-      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"uni-shop-2","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
+      if (Object({"NODE_ENV":"development","VUE_APP_DARK_MODE":"false","VUE_APP_NAME":"DarkHorse优购","VUE_APP_PLATFORM":"mp-weixin","BASE_URL":"/"}).VUE_APP_DEBUG) {
         console.log('[' + (+new Date) + '][' + (mpInstance.is || mpInstance.route) + '][' + this._uid +
           ']差量更新',
           JSON.stringify(diffData));
@@ -9558,9 +9558,9 @@ internalMixin(Vue);
 
 /***/ }),
 /* 26 */
-/*!*************************************!*\
-  !*** E:/Trae/uni-shop-2/pages.json ***!
-  \*************************************/
+/*!*****************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/pages.json ***!
+  \*****************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports) {
 
@@ -9704,9 +9704,9 @@ function normalizeComponent (
 
 /***/ }),
 /* 33 */
-/*!*****************************************!*\
-  !*** E:/Trae/uni-shop-2/store/store.js ***!
-  \*****************************************/
+/*!*********************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/store/store.js ***!
+  \*********************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -11001,9 +11001,9 @@ module.exports = index_cjs;
 
 /***/ }),
 /* 35 */
-/*!****************************************!*\
-  !*** E:/Trae/uni-shop-2/store/cart.js ***!
-  \****************************************/
+/*!********************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/store/cart.js ***!
+  \********************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -11124,9 +11124,9 @@ exports.default = _default;
 
 /***/ }),
 /* 36 */
-/*!****************************************!*\
-  !*** E:/Trae/uni-shop-2/store/user.js ***!
-  \****************************************/
+/*!********************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/store/user.js ***!
+  \********************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -11146,7 +11146,13 @@ var _default = {
       // 收货地址
       // address:{},
       // 3.读取本地的收货地址数据，初始化 address 对象
-      address: JSON.parse(uni.getStorageSync('address') || '{}')
+      address: JSON.parse(uni.getStorageSync('address') || '{}'),
+      // 登录成功之后的 token 字符串
+      token: uni.getStorageSync('token') || '',
+      // 用户的信息对象
+      userinfo: JSON.parse(uni.getStorageSync('userinfo') || '{}'),
+      // 重定向 Object 对象
+      redirectInfo: null
     };
   },
   // 方法
@@ -11160,6 +11166,24 @@ var _default = {
     // 1.定义将 address 持久化存储到本地 mutations 方法
     saveAddressToStorage: function saveAddressToStorage(state) {
       uni.setStorageSync('address', JSON.stringify(state.address));
+    },
+    updateUserInfo: function updateUserInfo(state, userinfo) {
+      state.userinfo = userinfo;
+      this.commit('m_user/saveUserInfoToStorage');
+    },
+    saveUserInfoToStorage: function saveUserInfoToStorage(state) {
+      uni.setStorageSync('userinfo', JSON.stringify(state.userinfo));
+    },
+    updateToken: function updateToken(state, token) {
+      state.token = token;
+      this.commit('m_user/saveTokenToStorage');
+    },
+    saveTokenToStorage: function saveTokenToStorage(state) {
+      uni.setStorageSync('token', state.token);
+    },
+    updateRedirectInfo: function updateRedirectInfo(state, info) {
+      state.redirectInfo = info;
+      console.log(state.redirectInfo);
     }
   },
   // 数据包装器
@@ -11175,9 +11199,9 @@ exports.default = _default;
 
 /***/ }),
 /* 37 */
-/*!*********************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/node_modules/@escook/request-miniprogram/miniprogram_dist/index.js ***!
-  \*********************************************************************************************/
+/*!*************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/node_modules/@escook/request-miniprogram/miniprogram_dist/index.js ***!
+  \*************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -11666,9 +11690,9 @@ module.exports = _asyncToGenerator, module.exports.__esModule = true, module.exp
 
 /***/ }),
 /* 47 */
-/*!*************************************************!*\
-  !*** E:/Trae/uni-shop-2/mixins/tabbar-badge.js ***!
-  \*************************************************/
+/*!*****************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/mixins/tabbar-badge.js ***!
+  \*****************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -11770,10 +11794,12 @@ exports.default = _default;
 /* 110 */,
 /* 111 */,
 /* 112 */,
-/* 113 */
-/*!******************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-icons/components/uni-icons/uniicons_file_vue.js ***!
-  \******************************************************************************************/
+/* 113 */,
+/* 114 */,
+/* 115 */
+/*!**********************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-icons/components/uni-icons/uniicons_file_vue.js ***!
+  \**********************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -12273,8 +12299,6 @@ var fontData = [{
 exports.fontData = fontData;
 
 /***/ }),
-/* 114 */,
-/* 115 */,
 /* 116 */,
 /* 117 */,
 /* 118 */,
@@ -12285,10 +12309,12 @@ exports.fontData = fontData;
 /* 123 */,
 /* 124 */,
 /* 125 */,
-/* 126 */
-/*!*************************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/mpwxs.js ***!
-  \*************************************************************************************************/
+/* 126 */,
+/* 127 */,
+/* 128 */
+/*!*****************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/mpwxs.js ***!
+  \*****************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -12363,10 +12389,10 @@ var _default = mpMixins;
 exports.default = _default;
 
 /***/ }),
-/* 127 */
-/*!****************************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/bindingx.js ***!
-  \****************************************************************************************************/
+/* 129 */
+/*!********************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/bindingx.js ***!
+  \********************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -12382,10 +12408,10 @@ var _default = bindIngXMixins;
 exports.default = _default;
 
 /***/ }),
-/* 128 */
-/*!***************************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/mpother.js ***!
-  \***************************************************************************************************/
+/* 130 */
+/*!*******************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-swipe-action/components/uni-swipe-action-item/mpother.js ***!
+  \*******************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -12401,8 +12427,6 @@ var _default = otherMixins;
 exports.default = _default;
 
 /***/ }),
-/* 129 */,
-/* 130 */,
 /* 131 */,
 /* 132 */,
 /* 133 */,
@@ -12424,62 +12448,10 @@ exports.default = _default;
 /* 149 */,
 /* 150 */,
 /* 151 */,
-/* 152 */
-/*!*******************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/index.js ***!
-  \*******************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 153));
-var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 154));
-var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 155));
-var _default = {
-  en: _en.default,
-  'zh-Hans': _zhHans.default,
-  'zh-Hant': _zhHant.default
-};
-exports.default = _default;
-
-/***/ }),
-/* 153 */
-/*!******************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/en.json ***!
-  \******************************************************************************************/
-/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
-/***/ (function(module) {
-
-module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"shop\",\"uni-goods-nav.options.cart\":\"cart\",\"uni-goods-nav.buttonGroup.addToCart\":\"add to cart\",\"uni-goods-nav.buttonGroup.buyNow\":\"buy now\"}");
-
-/***/ }),
-/* 154 */
-/*!***********************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/zh-Hans.json ***!
-  \***********************************************************************************************/
-/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
-/***/ (function(module) {
-
-module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"店铺\",\"uni-goods-nav.options.cart\":\"购物车\",\"uni-goods-nav.buttonGroup.addToCart\":\"加入购物车\",\"uni-goods-nav.buttonGroup.buyNow\":\"立即购买\"}");
-
-/***/ }),
-/* 155 */
-/*!***********************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/zh-Hant.json ***!
-  \***********************************************************************************************/
-/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
-/***/ (function(module) {
-
-module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"店鋪\",\"uni-goods-nav.options.cart\":\"購物車\",\"uni-goods-nav.buttonGroup.addToCart\":\"加入購物車\",\"uni-goods-nav.buttonGroup.buyNow\":\"立即購買\"}");
-
-/***/ }),
+/* 152 */,
+/* 153 */,
+/* 154 */,
+/* 155 */,
 /* 156 */,
 /* 157 */,
 /* 158 */,
@@ -12487,10 +12459,15 @@ module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"店鋪\",\"uni-go
 /* 160 */,
 /* 161 */,
 /* 162 */,
-/* 163 */
-/*!*********************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/index.js ***!
-  \*********************************************************************************************/
+/* 163 */,
+/* 164 */,
+/* 165 */,
+/* 166 */,
+/* 167 */,
+/* 168 */
+/*!***********************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/index.js ***!
+  \***********************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -12502,9 +12479,9 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
-var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 164));
-var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 165));
-var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 166));
+var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 169));
+var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 170));
+var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 171));
 var _default = {
   en: _en.default,
   'zh-Hans': _zhHans.default,
@@ -12513,30 +12490,93 @@ var _default = {
 exports.default = _default;
 
 /***/ }),
-/* 164 */
-/*!********************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/en.json ***!
-  \********************************************************************************************/
+/* 169 */
+/*!**********************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/en.json ***!
+  \**********************************************************************************************************************/
+/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
+/***/ (function(module) {
+
+module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"shop\",\"uni-goods-nav.options.cart\":\"cart\",\"uni-goods-nav.buttonGroup.addToCart\":\"add to cart\",\"uni-goods-nav.buttonGroup.buyNow\":\"buy now\"}");
+
+/***/ }),
+/* 170 */
+/*!***************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/zh-Hans.json ***!
+  \***************************************************************************************************************************/
+/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
+/***/ (function(module) {
+
+module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"店铺\",\"uni-goods-nav.options.cart\":\"购物车\",\"uni-goods-nav.buttonGroup.addToCart\":\"加入购物车\",\"uni-goods-nav.buttonGroup.buyNow\":\"立即购买\"}");
+
+/***/ }),
+/* 171 */
+/*!***************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-goods-nav/components/uni-goods-nav/i18n/zh-Hant.json ***!
+  \***************************************************************************************************************************/
+/*! exports provided: uni-goods-nav.options.shop, uni-goods-nav.options.cart, uni-goods-nav.buttonGroup.addToCart, uni-goods-nav.buttonGroup.buyNow, default */
+/***/ (function(module) {
+
+module.exports = JSON.parse("{\"uni-goods-nav.options.shop\":\"店鋪\",\"uni-goods-nav.options.cart\":\"購物車\",\"uni-goods-nav.buttonGroup.addToCart\":\"加入購物車\",\"uni-goods-nav.buttonGroup.buyNow\":\"立即購買\"}");
+
+/***/ }),
+/* 172 */,
+/* 173 */,
+/* 174 */,
+/* 175 */,
+/* 176 */,
+/* 177 */,
+/* 178 */,
+/* 179 */
+/*!*************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/index.js ***!
+  \*************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.default = void 0;
+var _en = _interopRequireDefault(__webpack_require__(/*! ./en.json */ 180));
+var _zhHans = _interopRequireDefault(__webpack_require__(/*! ./zh-Hans.json */ 181));
+var _zhHant = _interopRequireDefault(__webpack_require__(/*! ./zh-Hant.json */ 182));
+var _default = {
+  en: _en.default,
+  'zh-Hans': _zhHans.default,
+  'zh-Hant': _zhHant.default
+};
+exports.default = _default;
+
+/***/ }),
+/* 180 */
+/*!************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/en.json ***!
+  \************************************************************************************************************************/
 /*! exports provided: uni-search-bar.cancel, uni-search-bar.placeholder, default */
 /***/ (function(module) {
 
 module.exports = JSON.parse("{\"uni-search-bar.cancel\":\"cancel\",\"uni-search-bar.placeholder\":\"Search enter content\"}");
 
 /***/ }),
-/* 165 */
-/*!*************************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/zh-Hans.json ***!
-  \*************************************************************************************************/
+/* 181 */
+/*!*****************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/zh-Hans.json ***!
+  \*****************************************************************************************************************************/
 /*! exports provided: uni-search-bar.cancel, uni-search-bar.placeholder, default */
 /***/ (function(module) {
 
 module.exports = JSON.parse("{\"uni-search-bar.cancel\":\"取消\",\"uni-search-bar.placeholder\":\"请输入搜索内容\"}");
 
 /***/ }),
-/* 166 */
-/*!*************************************************************************************************!*\
-  !*** E:/Trae/uni-shop-2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/zh-Hant.json ***!
-  \*************************************************************************************************/
+/* 182 */
+/*!*****************************************************************************************************************************!*\
+  !*** F:/learn_to_code/MiniProgram/ProJect/uni-shop2/uni_modules/uni-search-bar/components/uni-search-bar/i18n/zh-Hant.json ***!
+  \*****************************************************************************************************************************/
 /*! exports provided: uni-search-bar.cancel, uni-search-bar.placeholder, default */
 /***/ (function(module) {
 

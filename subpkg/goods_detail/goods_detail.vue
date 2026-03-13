@@ -126,12 +126,19 @@
             goods_name: this.goods_info.goods_name,
             goods_price: this.goods_info.goods_price,
             goods_count: 1,
-            goods_small_logo: this.goods_info.goods__small_logo,
+            goods_small_logo: this.goods_info.goods_small_logo,
             goods_state: true,
 
           }
           // 调用 addToCart 方法
           this.addToCart(goods)
+          
+          // 显示加入购物车成功的弹框
+          uni.showToast({
+            title: '加入购物车成功',
+            icon: 'success',
+            duration: 1500
+          })
         }
       },
     }
